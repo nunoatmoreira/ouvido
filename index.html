@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .top{display:flex;align-items:center;justify-content:space-between;min-height:44px}
 .top b{font:800 22px Gabarito,sans-serif}
 .top span{display:flex;align-items:center;gap:6px;font:700 20px Gabarito,sans-serif}
+.top .ver{font:600 14px Figtree,sans-serif;margin-left:4px}
 .top svg{width:22px;height:26px}
 .fig{display:block;width:min(66vw,280px,38vh);aspect-ratio:1;margin:6px auto 12px;overflow:visible}
 .fig path{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linejoin:round}
@@ -342,10 +343,11 @@ const revOpen=r=>full(r.k)||M.some((m,i)=>i>r.k&&st.open[m.id]);
 /* One review a day at most: first the ones never done, then any not heard for 12 days */
 function dueRev(){const t=today();if(Math.max(0,...Object.values(st.rev))>=t)return null;const o=REV.filter(revOpen);return o.find(r=>!st.rev[r.id])||o.filter(r=>t-st.rev[r.id]>=12).sort((a,b)=>st.rev[a.id]-st.rev[b.id])[0]||null}
 const flame='<svg viewBox="0 0 22 26" fill="currentColor" aria-hidden="true"><path d="M12 0c1 5 9 8 9 16a10 10 0 0 1-20 0c0-4 2-6 4-9 0 3 1 4 3 5 1-4 0-8 4-12z"/></svg>';
+const APP='0.0.2';
 let tab='home';
 function draw(){for(const t of['home','train','me'])$('#'+t).hidden=t!=tab;document.querySelectorAll('nav button').forEach(b=>b.dataset.tab==tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));({home,train,me})[tab]()}
 function home(){const[k,l]=next(),rv=dueRev(),m=M[k],[a,b]=status(),mon=-((new Date().getDay()+6)%7);
- $('#home').innerHTML=`<div class="field" style="--f:var(--${rv?'x':col(m.f)})"><div class="w"><div class="top"><b>Ouvido</b><span aria-label="${pl(streak().n,'day')} streak">${flame}${streak().n}</span></div>
+ $('#home').innerHTML=`<div class="field" style="--f:var(--${rv?'x':col(m.f)})"><div class="w"><div class="top"><b>Ouvido <small class="ver">v${APP}</small></b><span aria-label="${pl(streak().n,'day')} streak">${flame}${streak().n}</span></div>
  <div class="note" role="status"><b>${a}</b>${b}</div>${rv?fig('x',0,'draw')+`<h1>Time to look back</h1><p class="sub">Review ${rv.n}: 12 questions from earlier modules, shakiest first</p><button class="go" data-rev="${rv.id}">Start review</button><button class="txt" data-skiprev>Next lesson instead</button>`:mfig(m,'draw')+`
  <h1>${m.t}</h1><p class="sub">${skill[m.f]}, lesson ${l+1} of 4: ${LN[l].toLowerCase()}</p><button class="go" data-les="${k},${l}">Start lesson</button>`}
  <div class="week">${'MTWTFSS'.split('').map((c,i)=>{const o=mon+i,h=st.hit[iso(day(o))];return`<div class="${h?'hit ':''}${o>0?'fut':o==0?'now':''}" title="${iso(day(o))}${h?', done':''}"><i></i>${c}</div>`}).join('')}</div></div></div>
